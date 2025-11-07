@@ -64,12 +64,12 @@ else:
 
 escala = 0.55
 structure = ss.show_structure(show=False, scale=escala)
-plt.savefig("1_estructure.png")
+plt.savefig("img\\1_estructure.png")
 
 for i in range(N_tramos):
     ss.q_load(element_id=int(i+1), q=-q0)
 loads = ss.show_structure(show=False, scale=escala)
-plt.savefig("2_loads.png")
+plt.savefig("img\\2_loads.png")
 
 # muestrame las reacciones en los apoyos
 # muestrame el diagrama de momentos flectores
@@ -83,21 +83,21 @@ while True:
     if R:
         ss.solve()
         reaction = ss.show_reaction_force(show=False, scale=escala)
-        plt.savefig("3_ReactionForce.png")
+        plt.savefig("img\\3_ReactionForce.png")
         plt.show()
     elif M:
         bending = ss.show_bending_moment(show=False, scale=escala)
-        plt.savefig("4_BendingMoment.png")
+        plt.savefig("img\\4_BendingMoment.png")
         plt.show()
     elif V:
         shear = ss.show_shear_force(show=False, scale=escala)
-        plt.savefig("5_ShearForce.png")
+        plt.savefig("img\\5_ShearForce.png")
         plt.show()
     elif d:
         # axial = ss.show_axial_force(show=False, scale=escala)
         # plt.savefig("6_AxialForce.png")
         displacement = ss.show_displacement(show=False, scale=escala)
-        plt.savefig("7_Displacement.png")
+        plt.savefig("img\\7_Displacement.png")
         plt.show()
     elif docxword:
         generar_reporte(N_tramos, L_tramos, q0, fixed)

@@ -49,15 +49,14 @@ def _parse_span_count(texto: str) -> int:
     return int(m.group(1)) if m else 0
 
 def _parse_q0(texto: str) -> float:
-    """
-    Detecta la carga distribuida (q0) con varios patrones:
-      - "carga distribuida ... es de 400"
-      - "carga ... es de 400"
-      - "carga distribuida 400"
-      - "carga 400 kg/m" / "400 kg/m"
-      - "q0 400"
-    Usa el primer match encontrado. Devuelve float o 0.0 si no aparece.
-    """
+    # Detecta la carga distribuida (q0) con varios patrones:
+    #   - "carga distribuida ... es de 400"
+    #   - "carga ... es de 400"
+    #   - "carga distribuida 400"
+    #   - "carga 400 kg/m" / "400 kg/m"
+    #   - "q0 400"
+    # Usa el primer match encontrado. Devuelve float o 0.0 si no aparece.
+    
     # 1) Frases muy típicas
     pats = [
         r'\bcarga\s+distribuida.*?(?:es\s+de|=)?\s*(\d+(?:[.,]\d+)?)\b',
@@ -84,13 +83,11 @@ def _parse_q0(texto: str) -> float:
     return 0.0
 
 def _parse_supports(texto: str) -> int:
-    """
-    Determina los apoyos:
-      0 = todos articulados (default)
-      1 = izquierdo empotrado
-      2 = derecho empotrado
-      3 = ambos empotrados
-    """
+    # Determina los apoyos:
+    #   0 = todos articulados (default)
+    #   1 = izquierdo empotrado
+    #   2 = derecho empotrado
+    #   3 = ambos empotrados
     t = texto
 
     if re.search(r'\b(ambos|en ambos extremos).*(empotrado|empotrados)\b', t, flags=re.IGNORECASE):
@@ -248,17 +245,24 @@ def generar_reporte(N_tramos, L_tramos, q0, fixed):
         document.add_paragraph("Ambos apoyos empotrados.")
     else:
         document.add_paragraph("Apoyos articulados.")
-
-    size_pict = 14
-    for img in ["1_estructure.png", "2_loads.png", "3_ReactionForce.png",
-                "4_BendingMoment.png", "5_ShearForce.png", "7_Displacement.png",
-                "6_AxialForce.png"]:
-        if os.path.exists(img):
-            try:
-                document.add_picture(img, width=Cm(size_pict))
-            except Exception:
-                pass
-
+    
+    document.add_heading("Cargas Aplicadas", level=2)
+    document.add_paragraph("Las cargas aplicadas a la estructura son:")
+    document.add_picture("img\\2_loads.png", width=Cm(15))
+    
+    document.add_heading("Resultados", level=1)
+    document.add_heading("Reacciones en los apoyos", level=2)
+    document.add_picture("img\\3_ReactionForce.png", width=Cm(15))
+    
+    document.add_heading("Diagrama de Momentos Flectores", level=2)
+    document.add_picture("img\\4_BendingMoment.png", width=Cm(15))
+    
+    document.add_heading("Diagrama de Fuerzas Cortantes", level=2)
+    document.add_picture("img\\5_ShearForce.png", width=Cm(15))
+    
+    document.add_heading("Diagrama de Deformada de la viga", level=2)
+    document.add_picture("img\\7_Displacement.png", width=Cm(15))
+    
     str_today = str(date.today())
     name_doc = f"{str_today}_Reporte_AnalisisEstructural.docx"
     document.save(name_doc)

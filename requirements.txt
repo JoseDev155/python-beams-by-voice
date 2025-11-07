@@ -1,0 +1,8 @@
+anastruct==1.5.1
+matplotlib==3.9.4
+numpy==1.26.4
+PyAudio==0.2.14
+python-docx==1.2.0
+pywin32==311
+SpeechRecognition==3.14.3
+text2num==3.0.0
